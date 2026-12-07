@@ -1,0 +1,52 @@
+{
+ "crunch-salad": {
+  "w": 820,
+  "h": 681,
+  "mode": "alpha"
+ },
+ "crunch": {
+  "w": 820,
+  "h": 627,
+  "mode": "alpha"
+ },
+ "coronel": {
+  "w": 820,
+  "h": 484,
+  "mode": "alpha"
+ },
+ "coronel-cheese": {
+  "w": 820,
+  "h": 712,
+  "mode": "alpha"
+ },
+ "kentucky": {
+  "w": 820,
+  "h": 464,
+  "mode": "alpha"
+ },
+ "balde": {
+  "w": 820,
+  "h": 892,
+  "mode": "alpha"
+ },
+ "dupla-crunch": {
+  "w": 820,
+  "h": 496,
+  "mode": "alpha"
+ },
+ "cb-wow": {
+  "w": 820,
+  "h": 732,
+  "mode": "alpha"
+ },
+ "cb-dois": {
+  "w": 1265,
+  "h": 657,
+  "mode": "white"
+ },
+ "cb-tiras": {
+  "w": 1000,
+  "h": 838,
+  "mode": "white"
+ }
+}

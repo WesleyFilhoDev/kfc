@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KFC — Frango crocante de verdade</title>
+<meta name="theme-color" content="#E4002B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500;600&display=swap">
+<!--STYLE-->
+</head>
+<body class="is-loading">
+
+<!-- ======================= TELA DE LOADING ======================= -->
+<div id="loader" aria-hidden="true">
+  <div class="wall"></div>
+  <canvas id="paint"></canvas>
+  <div id="mist"></div>
+  <svg id="can" viewBox="0 0 54 122" aria-hidden="true">
+    <defs>
+      <linearGradient id="canBody" x1="0" x2="1">
+        <stop offset="0" stop-color="#1b1b1b"/><stop offset=".3" stop-color="#5d5d5d"/><stop offset=".48" stop-color="#2d2d2d"/><stop offset="1" stop-color="#101010"/>
+      </linearGradient>
+      <linearGradient id="canTop" x1="0" x2="1">
+        <stop offset="0" stop-color="#8a8a8a"/><stop offset=".35" stop-color="#f1f1f1"/><stop offset="1" stop-color="#7a7a7a"/>
+      </linearGradient>
+      <linearGradient id="canLabel" x1="0" x2="1">
+        <stop offset="0" stop-color="#9c001d"/><stop offset=".3" stop-color="#ff2b4f"/><stop offset=".5" stop-color="#E4002B"/><stop offset="1" stop-color="#7d0017"/>
+      </linearGradient>
+    </defs>
+    <rect x="7" y="4" width="15" height="11" rx="2.5" fill="url(#canTop)"/>
+    <circle cx="9" cy="9" r="2" fill="#222"/>
+    <path d="M8 34 Q8 16 27 16 Q46 16 46 34 Z" fill="url(#canTop)"/>
+    <rect x="5" y="30" width="44" height="88" rx="6" fill="url(#canBody)"/>
+    <rect x="5" y="50" width="44" height="40" fill="url(#canLabel)"/>
+    <rect x="5" y="50" width="44" height="3" fill="rgba(255,255,255,.35)"/>
+    <rect x="13" y="32" width="5" height="84" rx="2.5" fill="rgba(255,255,255,.18)"/>
+  </svg>
+  <div class="loader-ui">Carregando <b id="pct">00</b>%</div>
+  <button id="skip" type="button">Pular intro</button>
+  <canvas id="pile"></canvas>
+</div>
+
+<!-- ============================ HOME ============================= -->
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="KFC — início"><img data-logo alt="KFC"></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#cardapio" data-tab="combos">Promoções</a>
+      <a href="#historia">Nossa história</a>
+      <a href="#pedir">Delivery</a>
+    </nav>
+    <div class="actions">
+      <a class="btn btn-ghost" href="#">Entrar</a>
+      <a class="btn btn-red" href="#pedir">Peça agora</a>
+    </div>
+    <button class="menu-toggle" type="button" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <canvas class="crumbs" id="crumbs-back" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow reveal" style="--i:0">Receita original · 11 ervas e especiarias</p>
+        <h1 class="reveal" style="--i:1"><span>Crocância</span><span>que se <em>ouve.</em></span></h1>
+        <p class="lead reveal" style="--i:2">Frango temperado na receita original, empanado à mão e frito na hora — do jeito que tem que ser.</p>
+        <div class="cta reveal" style="--i:3">
+          <a class="btn btn-light" href="#cardapio">Ver cardápio</a>
+          <a class="btn btn-line" href="#pedir">Pedir delivery</a>
+        </div>
+        <ul class="chips reveal" style="--i:4">
+          <li>Empanado à mão</li><li>Frito na hora</li><li>Pra dividir (ou não)</li>
+        </ul>
+      </div>
+      <div class="hero-art reveal" style="--i:2">
+        <div class="float-stage">
+          <div class="float-shadow"></div>
+          <div class="float-pile"><img alt="Balde de frango frito crocante" draggable="false"></div>
+        </div>
+        <div class="badge">Balde 8 pedaços <b>R$ 64,90</b></div>
+      </div>
+    </div>
+    <canvas class="crumbs" id="crumbs-front" aria-hidden="true"></canvas>
+  </section>
+
+  <section class="section menu" id="cardapio">
+    <div class="wrap">
+      <div class="menu-head reveal-on-scroll">
+        <h2><small>Cardápio</small>Escolha o seu favorito</h2>
+        <div class="menu-tabs" role="tablist" aria-label="Categorias do cardápio">
+          <span class="tab-ink" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <div class="menu-grid reveal-on-scroll" id="menu-panel" role="tabpanel">
+        <div class="stage">
+          <div class="stage-light" aria-hidden="true"></div>
+          <div class="stage-top">
+            <span class="stage-count"></span>
+          </div>
+          <div class="stage-view">
+            <div class="turntable" aria-hidden="true"><i></i></div>
+            <div class="stage-shadow" aria-hidden="true"></div>
+          </div>
+          <div class="photo-stage" role="img"></div>
+          <div class="stage-info" aria-live="polite">
+            <span class="tag si-tag"></span>
+            <h3 class="si-name"></h3>
+            <p class="si-desc"></p>
+            <div class="si-buy"><strong class="si-price"></strong><button class="btn btn-red si-add" type="button">Adicionar</button></div>
+          </div>
+        </div>
+        <div class="menu-list" aria-label="Opções"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="historia">
+    <div class="story-hero">
+      <figure class="story-photo">
+        <img src="img/historia.webp" alt="Harland Sanders, o Coronel, em frente a um dos primeiros restaurantes Kentucky Fried Chicken" loading="lazy" decoding="async">
+      </figure>
+      <div class="wrap story-copy">
+        <p class="eyebrow reveal-on-scroll">Nossa história · desde 1930</p>
+        <h2 class="reveal-on-scroll" style="--i:1">Aos 65 anos, quando todo mundo para, <em>ele pegou a estrada.</em></h2>
+        <p class="story-lead reveal-on-scroll" style="--i:2">Harland Sanders não nasceu Coronel. Começou servindo frango frito para viajantes num posto de beira de estrada em Corbin, no Kentucky. Em 1956, vendeu o restaurante, colocou a panela de pressão no carro e saiu de cidade em cidade com uma aposentadoria de 105 dólares por mês e uma única certeza: a receita dele merecia ser provada.</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="story-stats">
+        <div class="stat reveal-on-scroll"><b>1930</b><span>o primeiro frango servido à beira da estrada</span></div>
+        <div class="stat reveal-on-scroll" style="--i:1"><b data-count="11">11</b><span>ervas e especiarias, num segredo guardado até hoje</span></div>
+        <div class="stat reveal-on-scroll" style="--i:2"><b data-count="65">65</b><span>anos de idade quando ele decidiu recomeçar</span></div>
+      </div>
+
+      <ol class="timeline">
+        <li class="reveal-on-scroll" style="--i:0"><time>1930</time><h3>À beira da estrada</h3><p>Aos 40 anos, Harland começa a servir frango frito para quem passava pelo seu posto em Corbin, no Kentucky.</p></li>
+        <li class="reveal-on-scroll" style="--i:1"><time>1935</time><h3>Nasce o Coronel</h3><p>O governo do Kentucky dá a ele o título honorário de Coronel, que vira seu nome para o mundo.</p></li>
+        <li class="reveal-on-scroll" style="--i:2"><time>1939</time><h3>A receita original</h3><p>Ele chega à mistura de 11 ervas e especiarias e ao preparo na panela de pressão.</p></li>
+        <li class="reveal-on-scroll" style="--i:3"><time>1952</time><h3>A primeira franquia</h3><p>O amigo Pete Harman abre o primeiro Kentucky Fried Chicken, perto de Salt Lake City.</p></li>
+        <li class="reveal-on-scroll" style="--i:4"><time>1956</time><h3>Pé na estrada</h3><p>Aos 65 anos, vende o restaurante e roda o país apresentando a receita, cozinha por cozinha.</p></li>
+        <li class="reveal-on-scroll" style="--i:5"><time>1957</time><h3>Nasce o balde</h3><p>O balde de frango aparece pela primeira vez e vira o jeito de dividir a mesa.</p></li>
+      </ol>
+
+      <div class="story-end reveal-on-scroll">
+        <p>Quase um século depois, o frango ainda leva o mesmo tempero, empanado à mão e frito na hora. <strong>Porque nunca é tarde para criar algo que o mundo inteiro vai querer provar.</strong></p>
+        <a class="btn btn-red" href="#cardapio">Provar a receita original</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ways" id="pedir">
+    <div class="wrap">
+      <div class="sec-head reveal-on-scroll">
+        <h2><small>Do seu jeito</small>Como você quer pedir?</h2>
+      </div>
+      <div class="ways-grid">
+        <div class="way reveal-on-scroll" style="--i:0">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="34" r="6"/><circle cx="37" cy="34" r="6"/><path d="M17 34h10l5-12h-9M28 14h5l4 20M6 22h11l4 6"/></svg>
+          <h3>Delivery</h3>
+          <p>Peça pelo site ou app e receba quentinho, com acompanhamento em tempo real.</p>
+        </div>
+        <div class="way reveal-on-scroll" style="--i:1">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16h30l-3 26H12z"/><path d="M17 16v-3a7 7 0 0 1 14 0v3"/></svg>
+          <h3>Retirada</h3>
+          <p>Faça o pedido antes e retire no balcão sem fila, no horário que preferir.</p>
+        </div>
+        <div class="way reveal-on-scroll" style="--i:2">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30l4-11a4 4 0 0 1 4-3h20a4 4 0 0 1 4 3l4 11v8H6z"/><path d="M6 30h36"/><circle cx="14" cy="36" r="1.5"/><circle cx="34" cy="36" r="1.5"/></svg>
+          <h3>Drive-thru</h3>
+          <p>Passe de carro, peça na janelinha e siga viagem com o balde no banco do lado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="reveal-on-scroll">
+        <h2>Bateu a fome?</h2>
+        <p>Baixe o app, monte seu pedido e acompanhe tudo até chegar na sua porta.</p>
+      </div>
+      <div class="cta reveal-on-scroll" style="--i:1">
+        <a class="btn store" href="#">App Store</a>
+        <a class="btn store" href="#">Google Play</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img class="foot-logo" data-logo alt="KFC">
+        <p>Frango crocante, temperado na receita original.</p>
+      </div>
+      <div><h4>Cardápio</h4><ul><li><a href="#">Baldes</a></li><li><a href="#">Combos</a></li><li><a href="#">Sanduíches</a></li><li><a href="#">Acompanhamentos</a></li></ul></div>
+      <div><h4>Empresa</h4><ul><li><a href="#historia">Nossa história</a></li><li><a href="#">Trabalhe conosco</a></li><li><a href="#">Franquias</a></li></ul></div>
+      <div><h4>Ajuda</h4><ul><li><a href="#">Restaurantes</a></li><li><a href="#">Fale conosco</a></li><li><a href="#">Privacidade</a></li></ul></div>
+    </div>
+    <p class="legal">© 2026 · Preços e itens ilustrativos.</p>
+  </div>
+</footer>
+
+<!--LOGO-->
+<!--HERO-->
+<script>document.querySelectorAll('img[data-logo]').forEach(function (i) { i.src = window.KFC_LOGO_SRC || 'img/logo.webp'; });</script>
+<!--SCRIPTS-->
+</body>
+</html>

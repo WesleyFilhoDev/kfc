@@ -1,0 +1,5 @@
+# só para os scripts que preparam as imagens (cut_*.py). O build.py usa apenas Python puro.
+pillow>=10
+numpy>=1.24
+scipy>=1.10
+opencv-contrib-python>=4.8

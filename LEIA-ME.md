@@ -1,6 +1,6 @@
 # Site KFC: loading pichado + chuva de coxinhas 3D + hero
 
-Este é o estado salvo em 03/12/2026 (cardápio com fotos reais), para continuarmos depois.
+Este é o estado salvo em 03/12/2026 (cardápio com fotos reais), migrado para **Next.js** em 07/12/2026 sem mudar textos, fotos nem transições.
 
 ## O que já está pronto
 - **Loading:** a logo é pichada com spray numa parede, com lata, névoa e escorridos. Em seguida caem coxinhas de **foto real** (o mesmo recorte da hero) até encher a tela, que só abre quando o site terminou de carregar. Aí cada coxinha cai sozinha, com gravidade, revelando a home.
@@ -15,24 +15,27 @@ Este é o estado salvo em 03/12/2026 (cardápio com fotos reais), para continuar
 
 ## Estrutura
 ```
-src/            código-fonte (index.html, style.css, app.js,
-                menu.js = cardápio e quadro do produto, menu-data.js = produtos)
-build/          imagens já processadas (logo, hero2/ = balde+coxinhas+migalhas, fotos/ = fotos do cardápio)
-build.py        gera dist/kfc-loading.html (arquivo único) e dist/kfc-site.zip
-cut_hero_v3.py  recorta/amplia o balde e as coxinhas da hero (a partir das fotos originais)
-cut_menu.py     recorte dos produtos (usado pelo cut_fotos.py)
-cut_fotos.py    prepara as fotos do cardápio: recorte, nitidez, miniaturas
+app/            layout.jsx (título, fontes), page.jsx (seções), globals.css (estilo)
+components/     uma seção por arquivo + KfcMotor (liga as animações)
+lib/kfc/        app.js (loading, hero, história), menu.js (cardápio), menu-data.js (produtos), assets.js (imagens)
+public/img/     imagens prontas do site
+ferramentas/    fotos originais e scripts Python que recortam as imagens (cut_*.py, publicar.py)
 ```
 
 ## Comandos
-- Gerar o site: `python3 build.py`
-- Refazer as imagens da hero: `python3 -I cut_hero_v3.py balde.png coxinhas.png`
-- Refazer as fotos do cardápio: `python3 -I cut_fotos.py` (os recortes dos lanches ficam em PRODUCTS, no cut_menu.py)
+- Instalar: `npm ci`
+- Desenvolver: `npm run dev` e abrir http://localhost:3000
+- Gerar o site: `npm run build` (saída estática em `out/`)
+- Refazer as imagens: rodar o `cut_*.py` desejado em `ferramentas/` e depois `python3 ferramentas/publicar.py`
+
+## Deploy
+- **Vercel:** importar o repositório; o Next.js é detectado sozinho (`vercel.json`).
+- **GitHub Pages:** automático a cada push na `main` (`.github/workflows/pages.yml`).
 
 ## Ajustes rápidos
-- **Tempos do loading e tamanho das coxinhas:** `CFG`, no início de `src/app.js` (`pieceSize` controla o tamanho; menor = mais coxinhas).
-- **Quantidade de coxinhas voando:** `LAYERS`, dentro de `createHero()` em `src/app.js`.
-- **Produtos, preços e categorias:** `src/menu-data.js`. Os preços são ilustrativos, exceto o da Dupla Crunch Salad (R$ 23,90, do cartaz).
-- **Produto novo:** adicionar a foto em `cut_fotos.py` (com fundo transparente ou branco), o item em `menu-data.js` e rodar o `build.py`.
-- **Movimento do produto no quadro:** `SWAY`, em `src/menu.js`.
-- **Texto e linha do tempo da história:** seção `#historia` em `src/index.html` (foto em `build/historia.webp`).
+- **Tempos do loading e tamanho das coxinhas:** `CFG`, no início de `lib/kfc/app.js` (`pieceSize` controla o tamanho; menor = mais coxinhas).
+- **Quantidade de coxinhas voando:** `LAYERS`, dentro de `createHero()` em `lib/kfc/app.js`.
+- **Produtos, preços e categorias:** `lib/kfc/menu-data.js`. Os preços são ilustrativos, exceto o da Dupla Crunch Salad (R$ 23,90, do cartaz).
+- **Produto novo:** adicionar a foto em `ferramentas/cut_fotos.py` (com fundo transparente ou branco), rodar o `publicar.py` e adicionar o item em `lib/kfc/menu-data.js`.
+- **Movimento do produto no quadro:** `SWAY`, em `lib/kfc/menu.js`.
+- **Texto e linha do tempo da história:** `components/Historia.jsx` (foto em `public/img/historia.webp`).

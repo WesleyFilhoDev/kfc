@@ -1,4 +1,4 @@
-# Publica o site (dist/kfc-site) no GitHub Pages a cada push na main
+# Publica o site Next.js (exportação estática em out/) no GitHub Pages a cada push na main
 name: Publicar site no GitHub Pages
 
 on:
@@ -23,14 +23,18 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: '3.12'
+          node-version: 22
+          cache: npm
+      - run: npm ci
       - name: Gerar o site
-        run: python3 build.py
+        run: npm run build
+        env:
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/kfc-site
+          path: out
       - id: deployment
         uses: actions/deploy-pages@v4
